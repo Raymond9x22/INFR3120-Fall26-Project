@@ -1,9 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const Item = require('../models/item');
+const requireAuth = require('../config/requireAuth'); //auth line
 
-//will show the edit form for one item
-router.get('/edit/:id', function (req, res, next) {//id in the URL becomes available here
+//will show the edit form for one item(protected)
+router.get('/edit/:id', requireAuth, function (req, res, next) {//id in the URL becomes available here
   Item.findById(req.params.id)//mongoose method to find one document by its _id.
     .then(function (item) {//same pattern from the other routes(routes/index), if there is an error, we pass it to the next middleware.
       if (!item) {
@@ -16,8 +17,8 @@ router.get('/edit/:id', function (req, res, next) {//id in the URL becomes avail
     });
 });
 
-// route for save the edited item
-router.post('/edit/:id', function (req, res, next) {
+// route for save the edited item(protected)
+router.post('/edit/:id', requireAuth, function (req, res, next) {
   Item.findByIdAndUpdate(req.params.id, { //updates the document and saves it.
     itemName: req.body.itemName,
     description: req.body.description,
@@ -33,8 +34,8 @@ router.post('/edit/:id', function (req, res, next) {
     });
 });
 
-//deletes an item
-router.post('/delete/:id', function (req, res, next) {
+//deletes an item(protected)
+router.post('/delete/:id', requireAuth, function (req, res, next) {
   Item.findByIdAndDelete(req.params.id)//removes the document.
     .then(function () {
       res.redirect('/');
