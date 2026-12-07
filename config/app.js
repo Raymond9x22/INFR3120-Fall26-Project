@@ -52,6 +52,10 @@ app.use('/', indexRouter);
 app.use('/', authRouter);
 app.use('/report', requireAuth, reportRouter);
 
+//tells Express to use the items router for any requests that start with /items. This means that if a user navigates to /items/edit/:id, the request will be handled by the items router.
+let itemsRouter = require('../routes/items');//
+app.use('/items', itemsRouter);//
+
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
   next(createError(404));

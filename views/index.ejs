@@ -27,6 +27,7 @@
             <th>Location</th>
             <th>Date</th>
             <th>Contact</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -38,6 +39,12 @@
               <td><%= items[i].location %></td>
               <td><%= items[i].date.toISOString().substring(0, 10) %></td>
               <td><%= items[i].contact %></td>
+              <td>
+               <a href="/items/edit/<%= items[i]._id %>" class="btn btn-sm btn-primary">Edit</a>
+               <form action="/items/delete/<%= items[i]._id %>" method="POST" style="display:inline;">
+               <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+               </form>
+                </td>
             </tr>
           <% } %>
         </tbody>

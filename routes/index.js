@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const Item = require('../models/item'); // Import the Item model
+const Item = require('../models/item'); // Import the item model
 
 // Our Home page
 router.get('/', function (req, res, next) {
