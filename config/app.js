@@ -3,9 +3,13 @@ let express = require('express');
 let path = require('path');
 let cookieParser = require('cookie-parser');
 let logger = require('morgan');
+let session = require('express-session');
+let passport = require('./passport');
+let requireAuth = require('./requireAuth');
 
 let indexRouter = require('../routes/index');
 let reportRouter = require('../routes/report');
+let authRouter = require('../routes/auth');
 
 let app = express();
 
@@ -29,8 +33,24 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, '../public')));
 app.use(express.static(path.join(__dirname, '../node_modules')));
 
+// login sessions
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'foundit-dev-secret',
+  saveUninitialized: false,
+  resave: false
+}));
+app.use(passport.initialize());
+app.use(passport.session());
+
+// lets every page know who is logged in (null means nobody)
+app.use(function(req, res, next) {
+  res.locals.user = req.user || null;
+  next();
+});
+
 app.use('/', indexRouter);
-app.use('/report', reportRouter);
+app.use('/', authRouter);
+app.use('/report', requireAuth, reportRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
